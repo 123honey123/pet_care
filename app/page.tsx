@@ -62,10 +62,30 @@ const features = [
 ];
 
 const processSteps = [
-  ["到店评估", "确认体重、毛况、皮肤状态和宠物性格。"],
-  ["温水清洁", "分区打湿，选择合适浴液，避开眼耳口鼻。"],
-  ["吹干梳理", "低噪吹干，边吹边梳，减少毛结和拉扯。"],
-  ["交付反馈", "同步护理记录，给出居家梳毛和护理建议。"],
+  {
+    title: "到店评估",
+    duration: "5-8 分钟",
+    description: "先让宠物熟悉护理台，再确认体重、毛况、皮肤状态和情绪敏感点。",
+    checks: ["记录护理禁忌", "确认毛结位置", "选择洗护方案"],
+  },
+  {
+    title: "温水清洁",
+    duration: "18-25 分钟",
+    description: "按背部、腹部、四肢和尾巴分区打湿，使用适合肤质的低敏浴液。",
+    checks: ["水温 36-38℃", "避开眼耳口鼻", "重点清洁脚底"],
+  },
+  {
+    title: "吹干梳理",
+    duration: "20-35 分钟",
+    description: "低噪吹水机配合手梳分层吹干，边吹边安抚，减少拉扯和静电。",
+    checks: ["底毛完全干透", "拆开轻微毛结", "修整脚底毛"],
+  },
+  {
+    title: "交付反馈",
+    duration: "5 分钟",
+    description: "现场复核皮毛状态，同步护理记录，并给出居家梳毛与复洗建议。",
+    checks: ["拍照留档", "说明异常提醒", "预约下次护理"],
+  },
 ];
 
 const quotes = [
@@ -343,19 +363,37 @@ export default function Home() {
 
         <section className="container" id="process">
           <div className="section-head reveal">
-            <h2>四步完成一次舒服的洗护体验。</h2>
-            <p>流程清晰，节奏温柔，让家长放心，也让宠物少一点紧张。</p>
+            <h2>四步拆解一次完整洗护，家长看得懂，宠物也更放松。</h2>
+            <p>从到店评估到回家护理建议，每一步都有明确检查点和交付内容。</p>
+          </div>
+          <div className="process-map reveal" aria-label="服务流程可视化">
+            <span>评估建档</span>
+            <i />
+            <span>分区清洗</span>
+            <i />
+            <span>吹整复核</span>
+            <i />
+            <span>交付回访</span>
           </div>
           <div className="process">
-            {processSteps.map(([title, description], index) => (
+            {processSteps.map((step, index) => (
               <article
                 className={`step reveal ${index === 1 ? "delay-1" : ""} ${
                   index === 2 ? "delay-2" : ""
                 }`}
-                key={title}
+                key={step.title}
               >
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <div className="step-top">
+                  <span className="step-duration">{step.duration}</span>
+                  <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <ul>
+                  {step.checks.map((check) => (
+                    <li key={check}>{check}</li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
