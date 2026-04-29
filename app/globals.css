@@ -745,6 +745,17 @@ form {
   gap: 14px;
 }
 
+.time-field {
+  display: grid;
+  gap: 8px;
+}
+
+.time-field span {
+  color: var(--leaf);
+  font-size: 13px;
+  font-weight: 900;
+}
+
 input,
 select,
 textarea {

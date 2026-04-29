@@ -106,8 +106,9 @@ export default function Home() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const name = formData.get("name")?.toString().trim() || "家长";
+    const expectedTime = formData.get("expectedTime")?.toString().replace("T", " ") || "您期望的到店时间";
 
-    window.alert(`${name}，预约信息已收到！我们会尽快联系您确认档期。`);
+    window.alert(`${name}，预约信息已收到！我们会尽快联系您确认 ${expectedTime} 的档期。`);
     form.reset();
   };
 
@@ -157,6 +158,10 @@ export default function Home() {
                   <option>皮毛 SPA 养护</option>
                 </select>
               </div>
+              <label className="time-field">
+                <span>期望到店时间</span>
+                <input type="datetime-local" name="expectedTime" required />
+              </label>
               <textarea
                 name="note"
                 placeholder="宠物名字、体重、性格或特别注意事项"
