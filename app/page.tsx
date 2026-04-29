@@ -87,7 +87,39 @@ const quotes = [
     service: "比熊 / 全身精修",
     rating: "5.0",
   },
+  {
+    quote: "“洗完身上不是刺鼻香味，是很清爽的奶香，抱回家一路都忍不住埋头闻。”",
+    owner: "芝麻家长",
+    service: "泰迪 / 香氛洗护",
+    rating: "5.0",
+  },
+  {
+    quote: "“我家猫超级怕吹风，这里分段吹干，还会让它休息，回家没有应激躲床底。”",
+    owner: "豆包家长",
+    service: "英短 / 低噪护理",
+    rating: "4.9",
+  },
+  {
+    quote: "“脚底毛和指甲修得很干净，店员还提醒耳朵有点红，感觉不是流水线洗护。”",
+    owner: "小满家长",
+    service: "柴犬 / 全套护理",
+    rating: "5.0",
+  },
+  {
+    quote: "“预约后会提前确认毛况和性格，到店不用重复解释，整个流程特别顺。”",
+    owner: "啵啵家长",
+    service: "雪纳瑞 / 造型精修",
+    rating: "4.9",
+  },
+  {
+    quote: "“透明洗护区很安心，能看到护理过程，店员每一步都很轻，孩子明显放松。”",
+    owner: "奶昔家长",
+    service: "金毛 / 基础洗护",
+    rating: "5.0",
+  },
 ];
+
+const quoteLoop = [...quotes, ...quotes];
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -368,23 +400,24 @@ export default function Home() {
               真实的好评，大多来自家长发现宠物没有那么害怕洗澡的那一刻。
             </p>
           </div>
-          <div className="quotes">
-            {quotes.map((quoteItem, index) => (
-              <article
-                className={`quote reveal ${index === 1 ? "delay-1" : ""} ${
-                  index === 2 ? "delay-2" : ""
-                }`}
-                key={quoteItem.owner}
-              >
-                <div className="quote-rating" aria-label={`${quoteItem.rating} 分评价`}>
-                  <span aria-hidden="true">★★★★★</span>
-                  <b>{quoteItem.rating}</b>
-                </div>
-                <p>{quoteItem.quote}</p>
-                <strong>{quoteItem.owner}</strong>
-                <span>{quoteItem.service}</span>
-              </article>
-            ))}
+          <div className="quotes" aria-label="客户评价轮播">
+            <div className="quotes-track">
+              {quoteLoop.map((quoteItem, index) => (
+                <article
+                  className="quote"
+                  key={`${quoteItem.owner}-${index}`}
+                  aria-hidden={index >= quotes.length}
+                >
+                  <div className="quote-rating" aria-label={`${quoteItem.rating} 分评价`}>
+                    <span aria-hidden="true">★★★★★</span>
+                    <b>{quoteItem.rating}</b>
+                  </div>
+                  <p>{quoteItem.quote}</p>
+                  <strong>{quoteItem.owner}</strong>
+                  <span>{quoteItem.service}</span>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </main>

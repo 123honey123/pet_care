@@ -675,12 +675,27 @@ h2 {
 }
 
 .quotes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  overflow: hidden;
+  padding: 4px 0 18px;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.quotes-track {
+  display: flex;
+  width: max-content;
   gap: 18px;
+  animation: quotes-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.quotes:hover .quotes-track {
+  animation-play-state: paused;
 }
 
 .quote {
+  flex: 0 0 clamp(260px, 82vw, 374px);
+  min-height: 204px;
   padding: 26px;
   border-radius: var(--radius-lg);
 }
@@ -716,6 +731,24 @@ h2 {
   color: var(--leaf);
   font-size: 14px;
   font-weight: 900;
+}
+
+@keyframes quotes-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 9px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quotes-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
 }
 
 .booking {
