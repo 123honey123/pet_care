@@ -1,0 +1,392 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import Image from "next/image";
+
+const environmentSlides = [
+  {
+    image: "/assets/store/reception.png",
+    alt: "高端宠物洗护店接待与零售展示区",
+    label: "01 / 接待与零售区",
+    title: "温润前厅",
+    description:
+      "胡桃木、浅玉色玻璃与柔和灯光，让到店第一步就有干净、舒缓的高级感。",
+  },
+  {
+    image: "/assets/store/washing-suite.png",
+    alt: "高端宠物洗护店洗护护理区",
+    label: "02 / 洗护护理区",
+    title: "可视化护理",
+    description:
+      "分区浴缸、玻璃隔断和整齐工具位，强调卫生、专业和安静护理节奏。",
+  },
+  {
+    image: "/assets/store/vip-styling.png",
+    alt: "高端宠物洗护店 VIP 造型烘干区",
+    label: "03 / VIP 造型区",
+    title: "私享造型",
+    description:
+      "独立梳理台、低噪烘干和家长等候位，适合更需要安抚和专注的毛孩子。",
+  },
+];
+
+const services = [
+  {
+    icon: "洗",
+    title: "基础香氛洗护",
+    description:
+      "温和清洁、耳道清理、吹干梳毛、脚底毛修剪，适合日常护理。",
+    price: "¥88",
+  },
+  {
+    icon: "剪",
+    title: "全身造型精修",
+    description:
+      "按品种和脸型定制造型，包含基础洗护、造型修剪和毛发蓬松护理。",
+    price: "¥168",
+  },
+  {
+    icon: "护",
+    title: "皮毛 SPA 养护",
+    description:
+      "针对干燥、打结、换毛期毛躁，使用低敏护理乳和深层梳理流程。",
+    price: "¥128",
+  },
+];
+
+const features = [
+  ["低敏产品", "精选温和配方，减少刺激，幼宠和敏感肌也能找到合适方案。"],
+  ["透明可视", "开放式洗护区，家长可等候观察，护理节点也会主动同步。"],
+  ["性格分级", "怕水、怕吹、紧张型宠物会安排更慢节奏和更多安抚时间。"],
+  ["健康提醒", "护理时留意皮肤、耳朵、趾间状态，发现异常及时提醒家长。"],
+];
+
+const processSteps = [
+  ["到店评估", "确认体重、毛况、皮肤状态和宠物性格。"],
+  ["温水清洁", "分区打湿，选择合适浴液，避开眼耳口鼻。"],
+  ["吹干梳理", "低噪吹干，边吹边梳，减少毛结和拉扯。"],
+  ["交付反馈", "同步护理记录，给出居家梳毛和护理建议。"],
+];
+
+const quotes = [
+  {
+    quote: "“我家柯基以前一进洗澡店就刹车，这次店员一直蹲着安抚，出来还摇尾巴。”",
+    owner: "土豆家长",
+    service: "柯基 / 基础洗护",
+    rating: "5.0",
+  },
+  {
+    quote: "“长毛猫打结处理得很细，没有硬拽，回家以后毛蓬蓬的，像刚出炉的云朵。”",
+    owner: "奶盖家长",
+    service: "布偶猫 / 皮毛 SPA",
+    rating: "4.9",
+  },
+  {
+    quote: "“造型不是千篇一律，会根据狗狗脸型剪，拍照直接出片，朋友圈被问爆。”",
+    owner: "年糕家长",
+    service: "比熊 / 全身精修",
+    rating: "5.0",
+  },
+];
+
+export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % environmentSlides.length);
+    }, 4200);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = formData.get("name")?.toString().trim() || "家长";
+
+    window.alert(`${name}，预约信息已收到！我们会尽快联系您确认档期。`);
+    form.reset();
+  };
+
+  return (
+    <div className="page">
+      <header className="container nav">
+        <a className="brand" href="#">
+          <span className="brand-mark">Paw</span>
+          <span>毛茸茸研究所</span>
+        </a>
+        <nav className="nav-links" aria-label="主导航">
+          <a href="#services">洗护套餐</a>
+          <a href="#why">门店优势</a>
+          <a href="#environment">门店环境</a>
+          <a href="#process">服务流程</a>
+          <a href="#booking">立即预约</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="container booking-section" id="booking">
+          <div className="booking reveal">
+            <div>
+              <span className="eyebrow">今日可约</span>
+              <h2>给毛孩子订一个泡泡档期。</h2>
+              <p>
+                填写信息后，我们会在 10
+                分钟内联系你确认时间、宠物体型和适合的洗护方案。
+              </p>
+            </div>
+            <form id="bookingForm" onSubmit={handleSubmit}>
+              <div className="form-row">
+                <input type="text" name="name" placeholder="您的称呼" required />
+                <input type="tel" name="phone" placeholder="联系电话" required />
+              </div>
+              <div className="form-row">
+                <select name="pet" required defaultValue="">
+                  <option value="">宠物类型</option>
+                  <option>狗狗</option>
+                  <option>猫咪</option>
+                  <option>其他小宠</option>
+                </select>
+                <select name="service" required defaultValue="">
+                  <option value="">选择服务</option>
+                  <option>基础香氛洗护</option>
+                  <option>全身造型精修</option>
+                  <option>皮毛 SPA 养护</option>
+                </select>
+              </div>
+              <textarea
+                name="note"
+                placeholder="宠物名字、体重、性格或特别注意事项"
+              />
+              <button className="button" type="submit">
+                提交预约
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section className="container hero">
+          <div className="reveal">
+            <span className="eyebrow">低压洗护 / 一宠一巾 / 可视化陪护</span>
+            <h1>把洗澡这件小事，变成宠物的松弛时刻。</h1>
+            <p>
+              我们为猫咪和狗狗提供温和洗护、精修造型、皮毛养护和基础健康观察。
+              香香软软地回家，也把安全感一起带回家。
+            </p>
+            <div className="hero-actions">
+              <a className="button" href="#booking">
+                预约洗护
+              </a>
+              <a className="button secondary" href="#services">
+                查看套餐
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-card reveal delay-1" aria-label="正在享受泡泡浴的小狗插画">
+            <span className="bubble one" />
+            <span className="bubble two" />
+            <span className="bubble three" />
+            <div className="pet">
+              <div className="foam">
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+              <div className="face">
+                <span className="eye left" />
+                <span className="eye right" />
+                <span className="nose" />
+                <span className="smile" />
+              </div>
+            </div>
+            <div className="stats">
+              <div className="stat">
+                <strong>4.9</strong>
+                <span>顾客评分</span>
+              </div>
+              <div className="stat">
+                <strong>30min</strong>
+                <span>最快到店</span>
+              </div>
+              <div className="stat">
+                <strong>1v1</strong>
+                <span>专属护理</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="container" id="services">
+          <div className="section-head reveal">
+            <h2>从日常清洁到精致造型，都给毛孩子安排妥当。</h2>
+            <p>
+              不同品种、毛量和性格会有不同方案，店员会先做皮毛评估，再开始护理。
+            </p>
+          </div>
+          <div className="service-grid">
+            {services.map((service, index) => (
+              <article
+                className={`service-card reveal ${index === 1 ? "delay-1" : ""} ${
+                  index === 2 ? "delay-2" : ""
+                }`}
+                key={service.title}
+              >
+                <div className="icon">{service.icon}</div>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <div className="price">
+                  <strong>{service.price}</strong> 起
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="container" id="why">
+          <div className="features">
+            <article className="feature big reveal">
+              <div>
+                <span className="eyebrow">为什么选择我们</span>
+                <h2>洗得干净，也要洗得安心。</h2>
+              </div>
+              <p>
+                每只宠物独立工具包、洗护区实时消毒、低噪音吹水机、全程安抚陪伴。
+                我们不追求快，而是追求宠物愿意再来。
+              </p>
+            </article>
+            <div className="feature-list">
+              {features.map(([title, description], index) => (
+                <article
+                  className={`feature reveal ${index % 2 === 0 ? "delay-1" : "delay-2"}`}
+                  key={title}
+                >
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="container" id="environment">
+          <div className="section-head reveal">
+            <h2>店内环境以图片形式呈现，风格参考高端宠物洗护空间。</h2>
+            <p>
+              以下为 AI 生成的非真实门店场景，用来展示理想中的接待、洗护和造型区域氛围。
+            </p>
+          </div>
+          <div className="environment-showcase">
+            <div className="environment-carousel reveal" aria-label="店内环境轮播图">
+              {environmentSlides.map((slide, index) => {
+                const isActive = index === activeSlide;
+
+                return (
+                  <article
+                    className={`environment-slide ${isActive ? "is-active" : ""}`}
+                    aria-hidden={!isActive}
+                    key={slide.title}
+                  >
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt}
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 920px) calc(100vw - 24px), 822px"
+                      style={{ objectFit: "cover" }}
+                    />
+                    <div className="environment-caption">
+                      <span>{slide.label}</span>
+                      <h3>{slide.title}</h3>
+                      <p>{slide.description}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <aside className="environment-panel reveal delay-1">
+              <div>
+                <span className="eyebrow">AI 生成示意图</span>
+                <h3>不是真实门店，却能表达空间气质。</h3>
+                <p>
+                  三张图分别覆盖前厅、洗护、造型三个核心区域，统一采用中国高端宠物洗护店的清洁、温润、低压氛围。
+                </p>
+              </div>
+              <ul className="environment-notes">
+                <li>前厅：接待与产品展示</li>
+                <li>洗护：分区护理与透明动线</li>
+                <li>造型：私密安静的精修空间</li>
+              </ul>
+              <div className="carousel-dots" aria-label="切换环境图片">
+                {environmentSlides.map((slide, index) => (
+                  <button
+                    className={`carousel-dot ${index === activeSlide ? "is-active" : ""}`}
+                    type="button"
+                    aria-label={`查看${slide.title}`}
+                    onClick={() => setActiveSlide(index)}
+                    key={slide.title}
+                  />
+                ))}
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="container" id="process">
+          <div className="section-head reveal">
+            <h2>四步完成一次舒服的洗护体验。</h2>
+            <p>流程清晰，节奏温柔，让家长放心，也让宠物少一点紧张。</p>
+          </div>
+          <div className="process">
+            {processSteps.map(([title, description], index) => (
+              <article
+                className={`step reveal ${index === 1 ? "delay-1" : ""} ${
+                  index === 2 ? "delay-2" : ""
+                }`}
+                key={title}
+              >
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="container">
+          <div className="section-head reveal">
+            <h2>这些小客人，已经香喷喷地回家了。</h2>
+            <p>
+              真实的好评，大多来自家长发现宠物没有那么害怕洗澡的那一刻。
+            </p>
+          </div>
+          <div className="quotes">
+            {quotes.map((quoteItem, index) => (
+              <article
+                className={`quote reveal ${index === 1 ? "delay-1" : ""} ${
+                  index === 2 ? "delay-2" : ""
+                }`}
+                key={quoteItem.owner}
+              >
+                <div className="quote-rating" aria-label={`${quoteItem.rating} 分评价`}>
+                  <span aria-hidden="true">★★★★★</span>
+                  <b>{quoteItem.rating}</b>
+                </div>
+                <p>{quoteItem.quote}</p>
+                <strong>{quoteItem.owner}</strong>
+                <span>{quoteItem.service}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="container">
+        毛茸茸研究所 / 营业时间 10:00-21:00 / 地址：城市花园路 88 号
+      </footer>
+    </div>
+  );
+}
