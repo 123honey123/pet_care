@@ -141,6 +141,20 @@ const quotes = [
 
 const quoteLoop = [...quotes, ...quotes];
 
+const getTomorrowMorningTime = () => {
+  const tomorrowMorning = new Date();
+  tomorrowMorning.setDate(tomorrowMorning.getDate() + 1);
+  tomorrowMorning.setHours(9, 30, 0, 0);
+
+  const year = tomorrowMorning.getFullYear();
+  const month = String(tomorrowMorning.getMonth() + 1).padStart(2, "0");
+  const day = String(tomorrowMorning.getDate()).padStart(2, "0");
+  const hour = String(tomorrowMorning.getHours()).padStart(2, "0");
+  const minute = String(tomorrowMorning.getMinutes()).padStart(2, "0");
+
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+};
+
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -212,7 +226,12 @@ export default function Home() {
               </div>
               <label className="time-field">
                 <span>期望到店时间</span>
-                <input type="datetime-local" name="expectedTime" required />
+                <input
+                  type="datetime-local"
+                  name="expectedTime"
+                  required
+                  defaultValue={getTomorrowMorningTime()}
+                />
               </label>
               <textarea
                 name="note"
